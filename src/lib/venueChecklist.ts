@@ -10,6 +10,22 @@
 
 export const VENUE_CHECKLIST_PATH = "/venue-requirements-k7q2m9";
 
+/**
+ * Every past edition, newest first, each linking to its own website. Same list
+ * as the "Past editions" menu in Navbar.tsx and alps.foundation's
+ * src/data/conference-editions.ts; keep the three in step.
+ */
+export type PastConference = { year: number; title: string; dates: string; venue: string; url: string };
+
+export const PAST_CONFERENCES: PastConference[] = [
+  { year: 2026, title: "ALPS Conference VI", dates: "9–10 October 2026", venue: "Kultur & Kongresshaus, Aarau", url: "https://alpsconference.com/" },
+  { year: 2025, title: "ALPS Conference V", dates: "24–25 October 2025", venue: "Campus Biotech, Geneva", url: "https://sites.google.com/view/alps-conference-2025" },
+  { year: 2024, title: "ALPS Conference IV", dates: "11–12 October 2024", venue: "Kultur & Kongresshaus, Aarau", url: "https://sites.google.com/view/alps-conference-2024" },
+  { year: 2023, title: "ALPS Conference III", dates: "27–29 October 2023", venue: "Bâtiment des Forces Motrices, Geneva", url: "https://sites.google.com/view/alps-conference-2023" },
+  { year: 2022, title: "ALPS Conference II", dates: "28–30 October 2022", venue: "Bernexpo, Bern", url: "https://sites.google.com/view/alpsconference2022/home" },
+  { year: 2021, title: "ALPS Conference I", dates: "29–31 October 2021", venue: "Lausanne", url: "https://sites.google.com/view/pala-psychedelics-congress/home" },
+];
+
 export type ChecklistItem = { id: string; label: string; detail?: string; deciding?: boolean };
 export type ChecklistGroup = { id: string; title: string; items: ChecklistItem[] };
 
