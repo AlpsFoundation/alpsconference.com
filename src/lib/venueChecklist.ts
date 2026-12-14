@@ -38,7 +38,7 @@ export const CHECKLIST: ChecklistGroup[] = [
     items: [
       { id: "plenary", label: "Plenary hall for 350–500 people", detail: "Theatre style, with a stage" },
       { id: "parallel", label: "Parallel room for 75–150 people", detail: "Sessions alongside the plenary" },
-      { id: "workshops", label: "Four workshop rooms for 20–25 people each", detail: "On the Thursday afternoon, all four at the same time" },
+      { id: "workshops", label: "Four workshop rooms for 20–25 people each", detail: "On the Thursday, 14:00–17:00, all four at the same time, with movable chairs and no tables" },
       { id: "foyer", label: "Foyer of about 450 m²", detail: "10–15 exhibitor tables (1.5 × 0.7 m), posters, breaks, meals and the Saturday apéro, with about 40 standing tables" },
       { id: "side", label: "Side-activities room of about 100 m²", detail: "About 35 people, for music and meditation" },
       { id: "backstage", label: "Speakers' backstage", detail: "About 15 people" },
@@ -56,6 +56,7 @@ export const CHECKLIST: ChecklistGroup[] = [
       { id: "panel", label: "A sofa or armchairs on stage", detail: "For a panel each day" },
       { id: "video", label: "Set-up for our own videographer", detail: "A camera position in the hall, power, and an audio feed from your sound desk" },
       { id: "parallelav", label: "Projection and sound in the parallel room" },
+      { id: "workshopkit", label: "A projector and screen in each workshop room", detail: "And a flipchart or whiteboard" },
       { id: "power", label: "Power at the exhibitor tables" },
       { id: "wifi", label: "Free wifi for visitors" },
       { id: "technician", label: "A technician during programme hours", detail: "On both conference days and for the Thursday technical check" },
