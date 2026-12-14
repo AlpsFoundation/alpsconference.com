@@ -85,7 +85,9 @@ export default defineConfig({
         !page.includes("/slides") &&
         !page.includes("/banners") &&
         !page.includes("/signage") &&
-        !page.includes("/volunteers"),
+        !page.includes("/volunteers") &&
+        // Unlisted venue checklist, shared by link only.
+        !page.includes("/venue-requirements"),
     }),
   ],
   vite: {

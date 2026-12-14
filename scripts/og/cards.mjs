@@ -8,7 +8,7 @@
 // then run `pnpm og <slug>`.
 
 // Pages under src/pages that deliberately have no card.
-export const WITHOUT_CARD = ["3d.astro", "links/cancel.astro"];
+export const WITHOUT_CARD = ["3d.astro", "links/cancel.astro", "venue-requirements-k7q2m9.astro"];
 
 export const CONFERENCE_DATE = "9–10 October 2026";
 export const CONFERENCE_PLACE = "Kultur & Kongresshaus Aarau";
