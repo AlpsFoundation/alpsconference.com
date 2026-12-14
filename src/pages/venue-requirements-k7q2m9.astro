@@ -1,0 +1,370 @@
+---
+/**
+ * Unlisted venue brief and checklist for the ALPS Conference. Sent by link to
+ * venues ALPS is talking to; venues tick what they offer and the API route
+ * emails it to conference@alps.foundation.
+ *
+ * Kept away from bots: rendered on request so crawlers, link previews and
+ * scripted clients get a plain 404; every response says noindex; the path is
+ * not in the sitemap, not in robots.txt (a Disallow line would only advertise
+ * it) and not linked from anywhere on the site.
+ */
+import { CHECKLIST, ALL_ITEMS, CONTACT_FIELDS, HIDDEN_HEADERS, isBot } from "../lib/venueChecklist";
+
+export const prerender = false;
+
+if (isBot(Astro.request.headers.get("user-agent"))) {
+  return new Response("Not found", { status: 404, headers: HIDDEN_HEADERS });
+}
+for (const [k, v] of Object.entries(HIDDEN_HEADERS)) Astro.response.headers.set(k, v);
+
+const total = ALL_ITEMS.length;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+<meta name="referrer" content="no-referrer" />
+<meta name="theme-color" content="#0B3C5D" />
+<title>Hosting the ALPS Conference – venue checklist</title>
+<link rel="preload" href="/fonts/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin />
+<style is:global>
+@font-face{font-family:Switzer;src:url(/fonts/Switzer-Variable.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{
+  --mist-50:oklch(98.7% 0.002 197.1);--mist-100:oklch(96.3% 0.002 197.1);--mist-200:oklch(92.5% 0.005 214.3);
+  --mist-300:oklch(87.2% 0.007 219.6);--mist-400:oklch(72.3% 0.014 214.4);--mist-600:oklch(45% 0.017 213.2);
+  --mist-700:oklch(37.8% 0.015 216);--mist-950:oklch(14.8% 0.004 228.8);
+  --navy-950:#061f30;--navy-900:#072c44;--navy-800:#0B3C5D;--aura:#5ec8e0;
+  --ok:oklch(52% 0.09 145);--err:oklch(50% 0.13 25);
+  --bg:var(--mist-50);--card:#fff;--fg:var(--mist-950);--soft:var(--mist-700);--meta:var(--mist-600);
+  --line:var(--mist-300);--line-soft:var(--mist-200);
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--soft);font:400 17px/1.6 Switzer,system-ui,sans-serif;overflow-x:clip}
+::selection{background:oklch(58% 0.05 282 / .22)}
+a{color:var(--fg);text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--soft)}
+h1,h2,h3{color:var(--fg);margin:0;letter-spacing:-.01em}
+h2{font-weight:900;font-size:clamp(1.5rem,1.2rem + 1.2vw,2rem);line-height:1.15}
+h3{font-weight:600;font-size:1.05rem;line-height:1.3}
+strong{color:var(--fg);font-weight:600}
+p{margin:0 0 14px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+.lbl{display:block;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--meta);margin-bottom:6px}
+.note{font-size:.92rem;color:var(--meta)}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;background:var(--navy-900);color:#fff}
+.hero::before{content:"";position:absolute;inset:auto -20% -60% 35%;height:140%;background:radial-gradient(closest-side,rgba(94,200,224,.32),rgba(94,200,224,0) 70%);pointer-events:none}
+.hero .wrap{position:relative;padding-top:36px;padding-bottom:64px}
+.logo{display:block;width:104px;height:auto;color:#fff}
+.hero h1{color:#fff;font-weight:900;font-size:clamp(2.3rem,1.6rem + 3.4vw,4rem);line-height:1.02;margin:72px 0 20px;max-width:14ch}
+.lead{font-size:clamp(1.05rem,1rem + .4vw,1.3rem);color:rgba(255,255,255,.82);max-width:48ch;margin:0}
+.hero .cta{display:inline-flex;align-items:center;gap:8px;margin-top:28px;min-height:44px;padding:10px 18px;border-radius:999px;background:#fff;color:var(--navy-900);font-weight:600;text-decoration:none}
+.hero .cta:hover{background:var(--mist-100);color:var(--navy-900)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:48px;border-top:1px solid rgba(255,255,255,.22)}
+.facts div{padding:18px 18px 0 0}
+.facts b{display:block;color:#fff;font-weight:900;font-size:1.6rem;line-height:1.1}
+.facts span{display:block;color:rgba(255,255,255,.72);font-size:.92rem;margin-top:4px}
+@media (max-width:820px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{padding-bottom:14px}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 2100 580" role="img" aria-label="ALPS"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(10.795938, -101.876349)" fill="currentColor"><path d="M126.34831,450.667303 C139.089038,482.473854 198.689171,481.907623 261.118738,481.907623 C323.531759,481.907623 488.036068,482.473854 322.754078,597.965412 C291.696486,619.677434 212.240673,667.318922 109.586807,667.318922 L0,667.318922 L126.34831,450.667303 Z M393.092825,667.318922 C430.074029,624.500159 431.596298,622.742891 445.726923,606.380773 C543.78089,492.86126 507.610459,435.964827 322.754078,435.964827 C137.897698,435.964827 156.198016,399.452703 207.855877,310.808295 C218.23047,293.020838 204.811339,316.041049 230.143878,272.597479 L322.572068,114.091905 L645.144136,666.420763 L393.092825,667.318922 Z"></path><path d="M713.095735,666.674349 L713.095735,127.014381 L840.074551,127.014381 L840.074551,666.674349 L713.095735,666.674349 Z M805.948994,666.674349 L805.948994,563.504061 L1077.36621,563.504061 L1077.36621,666.674349 L805.948994,666.674349 Z" fill-rule="nonzero"></path><path d="M1145.31374,666.674349 L1145.31374,127.014381 L1272.29255,127.014381 L1272.29255,666.674349 L1145.31374,666.674349 Z M1357.20963,490.491241 L1238.16699,490.491241 L1238.16699,389.701806 L1350.06708,389.701806 C1381.2827,389.701806 1404.03307,382.294709 1418.31819,367.480513 C1433.48387,351.7919 1441.52091,330.55114 1440.53948,308.752811 C1441.52091,286.954482 1433.48387,265.713722 1418.31819,250.025109 C1403.50399,235.210913 1381.81178,227.803816 1353.24155,227.803816 L1238.16699,227.803816 L1238.16699,127.014381 L1355.6224,127.014381 C1395.06717,125.901902 1434.29627,133.206631 1470.69695,148.442056 C1501.52245,161.001483 1527.61943,182.934048 1545.29701,211.137846 C1564.26263,239.732461 1573.45138,273.703018 1571.48639,307.959193 C1574.09294,359.472865 1552.70064,409.290556 1513.5523,442.874185 C1468.68896,476.696498 1413.30982,493.563242 1357.20963,490.491241" fill-rule="nonzero"></path><path d="M1755.87082,265.897461 C1755.87082,280.182577 1760.36798,291.557763 1769.36232,300.023017 C1779.24001,309.928286 1791.56036,317.046712 1805.07511,320.657075 C1822.11419,325.730771 1839.31894,330.230476 1856.66025,334.148574 L1914.59434,345.259221 C1934.37674,350.0593 1953.96713,355.618735 1973.32204,361.92519 C1991.31936,369.0836 2008.37592,378.411408 2024.11357,389.701806 C2038.67865,402.474793 2050.78241,417.806226 2059.82636,434.938009 C2069.43153,456.654001 2074.04193,480.248391 2073.31786,503.982741 C2075.56997,573.043776 2032.88491,635.627139 1967.76672,658.738173 C1931.76445,672.393926 1893.57812,679.385789 1855.07302,679.37223 C1816.08416,679.833359 1777.34396,673.10763 1740.79208,659.53179 C1708.48394,646.981272 1680.02729,626.186027 1658.25585,599.216853 C1635.92264,569.507934 1621.701,534.500824 1616.98774,497.6338 L1751.10911,497.6338 C1754.51872,521.71493 1767.0125,543.579039 1786.02829,558.742355 C1806.22708,573.552533 1830.83742,581.103435 1855.86663,580.17003 C1884.96595,580.17003 1906.65816,574.614707 1920.94328,563.504061 C1935.83922,554.171271 1944.3819,537.391 1943.16457,519.855093 C1943.21662,506.457547 1938.42519,493.492514 1929.67307,483.348683 C1919.76515,472.742744 1907.13847,465.056941 1893.16666,461.12739 C1876.39916,455.804049 1859.45929,451.039711 1842.37514,446.842273 L1784.44105,433.350774 C1764.64771,428.289003 1745.05722,422.464801 1725.71335,415.891187 C1707.75468,408.982356 1690.69976,399.921931 1674.92182,388.908189 C1660.14817,376.440699 1647.7763,361.379291 1638.41541,344.465603 C1629.15407,323.480232 1624.55124,300.736837 1624.92391,277.801725 C1625.36109,248.548035 1633.87526,219.984356 1649.52606,195.265494 C1666.64885,168.861734 1691.23405,148.143871 1720.15802,135.744174 C1755.75259,120.606972 1794.18555,113.299298 1832.85172,114.316499 C1870.94537,114.316499 1905.86454,120.400901 1937.60925,132.569704 C1969.35395,145.267585 1996.07241,164.578947 2017.76462,190.503789 C2040.50514,219.905042 2054.52934,255.103028 2058.23912,292.086841 L1922.53051,292.086841 C1919.56555,269.037781 1908.27514,247.868255 1890.78581,232.565521 C1872.79802,219.000554 1850.58366,212.251886 1828.09002,213.518699 C1809.49398,211.974513 1790.94849,217.032372 1775.71126,227.803816 C1763.42136,236.628499 1756.05672,250.768615 1755.87082,265.897461" fill-rule="nonzero"></path></g></g></svg>
+    <h1>Hosting the ALPS Conference</h1>
+    <p class="lead">What a venue needs to offer for our annual two-day conference on psychedelic science. Please tick what you can offer and send the checklist to us – it takes about five minutes.</p>
+    <a class="cta" href="#checklist">Go to the checklist
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+    </a>
+    <div class="facts">
+      <div><b>2 days</b><span>Friday and Saturday, in October</span></div>
+      <div><b>350–500</b><span>people in the plenary hall</span></div>
+      <div><b>In person</b><span>no livestream, all talks in English</span></div>
+      <div><b>270–330</b><span>participants at each of the last three editions</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<style>
+section{padding:56px 0;border-bottom:1px solid var(--line-soft)}
+.sec{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px}
+.sec > header p{margin:12px 0 0;color:var(--meta);font-size:.95rem}
+ul.list{margin:0;padding:0;list-style:none}
+ul.list li{position:relative;padding:10px 0 10px 22px;border-top:1px solid var(--line-soft)}
+ul.list li:first-child{border-top:0;padding-top:0}
+ul.list li::before{content:"";position:absolute;left:2px;top:20px;width:8px;height:1.5px;background:var(--mist-400)}
+ul.list li:first-child::before{top:10px}
+.callout{border-left:3px solid var(--navy-800);background:var(--card);padding:20px 22px;margin:0 0 24px;border-radius:0 6px 6px 0}
+.callout p{margin:0;color:var(--fg)}
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.day{background:var(--card);border:1px solid var(--line-soft);border-radius:6px;padding:18px 18px 8px}
+.day.wide{grid-column:1/-1}
+.day h3{margin-bottom:10px}
+.day dl{margin:0;display:grid;grid-template-columns:auto 1fr;column-gap:14px;font-size:.92rem}
+.day dt{color:var(--meta);white-space:nowrap;font-variant-numeric:tabular-nums}
+.day dd{margin:0 0 8px}
+@media (max-width:820px){.sec{grid-template-columns:1fr;gap:20px}.days{grid-template-columns:1fr}}
+</style>
+
+<section>
+  <div class="wrap sec">
+    <header><h2>1. What decides it for us</h2></header>
+    <div>
+      <div class="callout">
+        <span class="lbl">The deciding point</span>
+        <p><strong>An external caterer of our choice</strong> (vegan, simple) must be able to work at the venue. A list of several referenced caterers is fine; a single exclusive caterer is not.</p>
+      </div>
+      <p>Beyond that, three things weigh most:</p>
+      <ul class="list">
+        <li><strong>A plenary hall for 350–500</strong>, theatre style, plus a parallel room and a foyer large enough for breaks and exhibitor tables.</li>
+        <li><strong>Walking distance from a train station.</strong> Most of our participants arrive by public transport.</li>
+        <li><strong>No other event in the same spaces</strong>, and no loud event next door while talks are running.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap sec">
+    <header><h2>2. Who we are</h2></header>
+    <div>
+      <ul class="list">
+        <li><strong>ALPS Foundation</strong> (Awareness Lectures on Psychedelics in Switzerland) is a Swiss non-profit foundation.</li>
+        <li>The <strong>ALPS Conference</strong> is our annual two-day interdisciplinary scientific conference on psychedelic research, with speakers from Switzerland and across Europe and continuing-education credits for psychologists and psychiatrists.</li>
+        <li>Each of the last three editions drew about 270–330 participants: about 300 in 2024, about 330 in 2025 (Campus Biotech, Geneva) and about 270 in 2026 (Kultur &amp; Kongresshaus Aarau).</li>
+        <li>It is a ticketed public conference. All tickets are sold online in advance; none are sold at the door.</li>
+      </ul>
+      <p class="note" style="margin-top:14px">More about us on <a href="https://alpsconference.com" rel="noopener noreferrer">alpsconference.com</a> and <a href="https://alps.foundation" rel="noopener noreferrer">alps.foundation</a></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap sec">
+    <header>
+      <h2>3. Dates and timings</h2>
+      <p>Our 2026 timetable, as a guide; the coming edition follows the same shape. The exact weekend is in our email to you.</p>
+    </header>
+    <div class="days">
+      <div class="day wide">
+        <h3>Thursday</h3>
+        <dl><dt>13:00–17:00</dt><dd>Set-up: exhibitor tables, decoration, technical check</dd></dl>
+      </div>
+      <div class="day">
+        <h3>Friday</h3>
+        <dl>
+          <dt>07:00</dt><dd>Access for our team</dd>
+          <dt>07:20–08:50</dt><dd>Exhibitors set up</dd>
+          <dt>09:00</dt><dd>Welcome coffee</dd>
+          <dt>10:15–13:00</dt><dd>Talks (plenary)</dd>
+          <dt>13:00–14:30</dt><dd>Lunch break</dd>
+          <dt>14:30–16:30</dt><dd>Talks</dd>
+          <dt>16:30–17:30</dt><dd>Break</dd>
+          <dt>17:30–19:30</dt><dd>Talks and a panel</dd>
+          <dt>19:30–21:00</dt><dd>Standing dinner</dd>
+          <dt>21:00–22:00</dt><dd>Evening programme</dd>
+          <dt>22:15</dt><dd>Doors close</dd>
+        </dl>
+      </div>
+      <div class="day">
+        <h3>Saturday</h3>
+        <dl>
+          <dt>08:00</dt><dd>Access for our team</dd>
+          <dt>08:15</dt><dd>Welcome coffee</dd>
+          <dt>09:30–11:30</dt><dd>Talks</dd>
+          <dt>11:30–12:00</dt><dd>Break</dd>
+          <dt>12:00–13:00</dt><dd>Talk</dd>
+          <dt>13:00–14:30</dt><dd>Lunch break</dd>
+          <dt>14:30–16:30</dt><dd>Talks</dd>
+          <dt>16:30–17:30</dt><dd>Break</dd>
+          <dt>17:30–20:30</dt><dd>Talks and a panel</dd>
+          <dt>20:30–22:30</dt><dd>Networking apéro</dd>
+          <dt>24:00</dt><dd>Doors close</dd>
+        </dl>
+      </div>
+      <div class="day wide">
+        <h3>Sunday</h3>
+        <dl><dt>Morning</dt><dd>Pick-up of stored material. Where the tenant cleans, clearing and cleaning on Sunday morning – we would hire a cleaning company that works on Sundays, and are glad of names you work with.</dd></dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.form-sec{background:var(--mist-100)}
+.group{background:var(--card);border:1px solid var(--line-soft);border-radius:8px;margin:0 0 20px;overflow:hidden}
+.group-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line-soft)}
+.group-head span{font-size:.9rem;color:var(--meta);font-variant-numeric:tabular-nums;white-space:nowrap}
+.item{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;padding:14px 20px;border-top:1px solid var(--line-soft);cursor:pointer;min-height:44px}
+.item:first-of-type{border-top:0}
+.item:hover{background:var(--mist-50)}
+.item input{appearance:none;-webkit-appearance:none;margin:2px 0 0;width:22px;height:22px;border:1.5px solid var(--mist-400);border-radius:5px;background:#fff;display:grid;place-content:center;cursor:pointer}
+.item input::after{content:"";width:12px;height:7px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:translateY(-1px) rotate(-45deg) scale(0);transition:transform .12s}
+.item input:checked{background:var(--navy-800);border-color:var(--navy-800)}
+.item input:checked::after{transform:translateY(-1px) rotate(-45deg) scale(1)}
+.item b{display:block;color:var(--fg);font-weight:600}
+.item small{display:block;color:var(--meta);font-size:.92rem;margin-top:2px}
+.item em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--navy-800);border:1px solid var(--navy-800);border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;background:var(--card);border:1px solid var(--line-soft);border-radius:8px;padding:20px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:600;color:var(--fg);font-size:.95rem}
+.field label i{font-style:normal;font-weight:400;color:var(--meta)}
+.field input,.field textarea{font:inherit;font-size:16px;color:var(--fg);background:var(--mist-50);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:44px;width:100%}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:2px solid var(--navy-800);outline-offset:0;border-color:var(--navy-800);background:#fff}
+.field small{color:var(--meta);font-size:.88rem}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:24px}
+.send button{font:inherit;font-weight:600;min-height:48px;padding:12px 24px;border:0;border-radius:999px;background:var(--navy-800);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.send button:hover{background:var(--navy-900)}
+.send button[disabled]{opacity:.6;cursor:progress}
+.tally{color:var(--meta);font-variant-numeric:tabular-nums}
+.tally strong{color:var(--fg)}
+.status{margin-top:16px;padding:12px 16px;border-radius:6px;border:1px solid var(--err);color:var(--err);background:#fff}
+.status[hidden]{display:none}
+.done{background:var(--card);border:1px solid var(--line-soft);border-left:3px solid var(--ok);border-radius:0 8px 8px 0;padding:24px}
+.done h3{font-size:1.3rem;margin-bottom:8px}
+@media (max-width:640px){.fields{grid-template-columns:1fr}.item{padding:14px 16px}.group-head{padding:14px 16px}}
+</style>
+<section class="form-sec" id="checklist">
+  <div class="wrap sec">
+    <header>
+      <h2>4. Your checklist</h2>
+      <p>Tick what you can offer. Leave anything unticked that you cannot, and tell us your alternative in the notes.</p>
+    </header>
+    <div>
+      <form id="vc" novalidate>
+        {CHECKLIST.map((g) => (
+          <fieldset class="group" style="padding:0;margin:0 0 20px" aria-labelledby={`g-${g.id}`}>
+            <div class="group-head">
+              <h3 id={`g-${g.id}`}>{g.title}</h3>
+              <span data-count={g.id}>0 of {g.items.length}</span>
+            </div>
+            {g.items.map((i) => (
+              <label class="item">
+                <input type="checkbox" name="item" value={i.id} data-group={g.id} />
+                <span>
+                  <b>{i.label}{i.deciding && <em>Deciding</em>}</b>
+                  {i.detail && <small>{i.detail}</small>}
+                </span>
+              </label>
+            ))}
+          </fieldset>
+        ))}
+
+        <h3 style="margin:32px 0 12px">Your details</h3>
+        <div class="fields">
+          {CONTACT_FIELDS.map((f) => (
+            <div class={`field${f.type === "textarea" || f.id === "dates" || f.id === "link" ? " full" : ""}`}>
+              <label for={`f-${f.id}`}>{f.label}{!f.required && f.type !== "textarea" && <i> (optional)</i>}</label>
+              {f.type === "textarea"
+                ? <textarea id={`f-${f.id}`} name={f.id} maxlength={f.max}></textarea>
+                : <input id={`f-${f.id}`} name={f.id} type={f.type === "url" ? "text" : f.type} inputmode={f.type === "url" ? "url" : undefined} maxlength={f.max} required={f.required} autocomplete={f.autocomplete} />}
+              {f.hint && f.type === "textarea" && <small>{f.hint}</small>}
+            </div>
+          ))}
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="f-website">Website</label>
+          <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="send">
+          <button type="submit" id="vc-send">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
+            Send checks to conference@alps.foundation
+          </button>
+          <span class="tally" aria-live="polite"><strong id="vc-total">0</strong> of {total} ticked</span>
+        </div>
+        <p class="status" id="vc-status" role="alert" hidden></p>
+      </form>
+      <div class="done" id="vc-done" hidden tabindex="-1">
+        <h3>Thank you – your checklist is on its way</h3>
+        <p style="margin:0">It went to conference@alps.foundation. We read every one and will write back to the address you gave.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{background:var(--navy-950);color:rgba(255,255,255,.66);font-size:.88rem}
+footer .wrap{padding-top:28px;padding-bottom:32px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:#fff}
+</style>
+<footer>
+  <div class="wrap">
+    <span>Questions? Write to conference@alps.foundation</span>
+    <span>This page was shared with you directly. Please do not post its link publicly.</span>
+  </div>
+</footer>
+
+<script>
+{
+  const form = document.getElementById("vc") as HTMLFormElement;
+  const status = document.getElementById("vc-status") as HTMLParagraphElement;
+  const button = document.getElementById("vc-send") as HTMLButtonElement;
+  const done = document.getElementById("vc-done") as HTMLDivElement;
+  const totalEl = document.getElementById("vc-total") as HTMLElement;
+  const started = Date.now();
+  const boxes = () => Array.from(form.querySelectorAll<HTMLInputElement>('input[name="item"]'));
+
+  const tally = () => {
+    const all = boxes();
+    totalEl.textContent = String(all.filter((b) => b.checked).length);
+    for (const el of form.querySelectorAll<HTMLElement>("[data-count]")) {
+      const g = all.filter((b) => b.dataset.group === el.dataset.count);
+      el.textContent = `${g.filter((b) => b.checked).length} of ${g.length}`;
+    }
+  };
+  form.addEventListener("change", tally);
+  tally();
+
+  const show = (msg: string) => { status.textContent = msg; status.hidden = false; };
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    status.hidden = true;
+    const data = new FormData(form);
+    const fields: Record<string, string> = {};
+    for (const [k, v] of data.entries()) if (k !== "item" && k !== "website") fields[k] = String(v);
+    const required = Array.from(form.querySelectorAll<HTMLInputElement>("input[required]"));
+    const empty = required.find((el) => !el.value.trim());
+    if (empty) { show(`Please fill in: ${form.querySelector(`label[for="${empty.id}"]`)?.textContent?.replace(" (optional)", "")}.`); empty.focus(); return; }
+    button.disabled = true;
+    try {
+      const res = await fetch("/api/venue-checklist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: boxes().filter((b) => b.checked).map((b) => b.value),
+          fields,
+          website: String(data.get("website") ?? ""),
+          elapsed: Date.now() - started,
+        }),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || !out.ok) throw new Error(out.error || "Sending failed. Please try again, or write to conference@alps.foundation.");
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    } catch (err) {
+      show(err instanceof Error ? err.message : String(err));
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+</script>
+</body>
+</html>

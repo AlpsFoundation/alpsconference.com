@@ -12,6 +12,8 @@ export type MailerEnv = {
 
 export type BookingEmail = {
   to: string;
+  /** Where replies go, e.g. the venue contact who sent the venue checklist. */
+  replyTo?: string;
   subject: string;
   text: string;
   html: string;
@@ -58,6 +60,7 @@ export async function sendBookingEmail(env: MailerEnv, email: BookingEmail): Pro
         name: env.BOOKING_FROM_NAME?.trim() || "ALPS Conference",
       },
       to: email.to,
+      ...(email.replyTo ? { reply: email.replyTo } : {}),
       subject: email.subject,
       text: email.text,
       html: email.html,
