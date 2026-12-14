@@ -5,7 +5,9 @@
  * this list, so the email always names the same items the page shows.
  *
  * Source: the venue requests ALPS sent for the 2027 edition (Nov 2026) and the
- * Maison de la Paix feasibility answer of 27 Nov 2026 (2026 timings).
+ * Maison de la Paix feasibility answer of 27 Nov 2026 (2026 timings). The
+ * Thursday-afternoon workshops (four rooms for 20–25 people) were added on
+ * 14 Dec 2026.
  */
 
 export const VENUE_CHECKLIST_PATH = "/venue-requirements-k7q2m9";
@@ -36,6 +38,7 @@ export const CHECKLIST: ChecklistGroup[] = [
     items: [
       { id: "plenary", label: "Plenary hall for 350–500 people", detail: "Theatre style, with a stage" },
       { id: "parallel", label: "Parallel room for 75–150 people", detail: "Sessions alongside the plenary" },
+      { id: "workshops", label: "Four workshop rooms for 20–25 people each", detail: "On the Thursday, 14:00–17:00, all four at the same time, with movable chairs and no tables" },
       { id: "foyer", label: "Foyer of about 450 m²", detail: "10–15 exhibitor tables (1.5 × 0.7 m), posters, breaks, meals and the Saturday apéro, with about 40 standing tables" },
       { id: "side", label: "Side-activities room of about 100 m²", detail: "About 35 people, for music and meditation" },
       { id: "backstage", label: "Speakers' backstage", detail: "About 15 people" },
@@ -53,6 +56,7 @@ export const CHECKLIST: ChecklistGroup[] = [
       { id: "panel", label: "A sofa or armchairs on stage", detail: "For a panel each day" },
       { id: "video", label: "Set-up for our own videographer", detail: "A camera position in the hall, power, and an audio feed from your sound desk" },
       { id: "parallelav", label: "Projection and sound in the parallel room" },
+      { id: "workshopkit", label: "A projector and screen in each workshop room", detail: "And a flipchart or whiteboard" },
       { id: "power", label: "Power at the exhibitor tables" },
       { id: "wifi", label: "Free wifi for visitors" },
       { id: "technician", label: "A technician during programme hours", detail: "On both conference days and for the Thursday technical check" },
@@ -72,7 +76,7 @@ export const CHECKLIST: ChecklistGroup[] = [
     id: "timing",
     title: "Timing and access",
     items: [
-      { id: "thursday", label: "Set-up on the Thursday from about 13:00" },
+      { id: "thursday", label: "Access on the Thursday from about 13:00", detail: "For the workshops and our set-up for the conference" },
       { id: "hours", label: "Opening hours as in our timetable", detail: "From 07:00 on Friday until 22:15, from 08:00 on Saturday until midnight" },
       { id: "storage", label: "Material stored overnight", detail: "From Saturday evening until a pick-up on Sunday morning" },
       { id: "exclusive", label: "The rooms are ours alone", detail: "No other event in the same spaces, and no loud event next door during the talks" },
@@ -104,7 +108,7 @@ export const CONTACT_FIELDS: ContactField[] = [
   { id: "email", label: "Email", type: "email", required: true, max: 200, autocomplete: "email" },
   { id: "phone", label: "Phone", type: "tel", max: 60, autocomplete: "tel" },
   { id: "link", label: "Link to floor plans or your offer", type: "url", max: 500, hint: "Optional" },
-  { id: "dates", label: "Which Friday–Saturday weekends in October could you offer?", type: "text", max: 300 },
+  { id: "dates", label: "Which Thursday–Saturday dates in October could you offer?", type: "text", max: 300 },
   { id: "notes", label: "Notes, alternatives and costs not covered", type: "textarea", max: 4000, hint: "For anything you could not tick, please say what you could offer instead" },
 ];
 
