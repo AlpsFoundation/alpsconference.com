@@ -31,7 +31,7 @@ export const PARTNERS = {
     { src: "/img/partners/simepsi.png", alt: "SIMEPSI (Società Italiana Medicina Psichedelica)", url: "https://simepsi.it/" },
     { src: "/img/partners/psbe.png", alt: "PSBE (Psychedelic Society Belgium)", url: "https://psychedelicsocietybelgium.org/" },
     { src: "/img/partners/psychedelics-design.png", alt: "Psychedelics Design", url: "https://www.psychedelics.design/", width: "11.5rem" },
-    { src: "/img/partners/psychedelics-europe.png", alt: "Psychedelics Europe", url: "https://psychedelicseurope.eu/", width: "11.5rem" }
+    { src: "/img/partners/psychedelics-europe.png", alt: "Psychedelics Europe", url: "https://www.psychedelicseurope.org/", width: "11.5rem" }
   ]
 };
 
