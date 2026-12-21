@@ -2,14 +2,25 @@ import { useEffect, useRef, useState } from "react";
 import { animate } from "animejs";
 import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
 import { withBase } from "../lib/withBase";
+import { turnstileSiteKey } from "../lib/turnstile";
+import { getTurnstileToken, warmTurnstile } from "../scripts/turnstile";
 
 type FormStatus = "idle" | "loading" | "success" | "error";
 
 const apiUrl = withBase("api/newsletter-subscribe");
 
+const messages: Record<string, string> = {
+  email: "Please enter a valid email address.",
+  verification: "We couldn’t verify that you’re human. Please try again.",
+  rate: "Too many attempts. Please wait a minute and try again.",
+  unavailable: "Newsletter signup is temporarily unavailable. Please try again later.",
+};
+
 export default function Newsletter() {
   const sectionRef = useRef<HTMLElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const turnstileRef = useRef<HTMLDivElement>(null);
   const hasAnimated = useRef(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -38,6 +49,13 @@ export default function Newsletter() {
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  // Load the Turnstile script the first time someone reaches the form (it remounts after
+  // "Subscribe another address").
+  const formShown = status !== "success";
+  useEffect(() => {
+    if (formShown && formRef.current) warmTurnstile(formRef.current);
+  }, [formShown]);
 
   useEffect(() => {
     if (status !== "success") return;
@@ -99,6 +117,7 @@ export default function Newsletter() {
             </div>
           ) : (
             <form
+              ref={formRef}
               data-fade-up
               className="opacity-0 flex flex-col gap-3"
               onSubmit={async (e) => {
@@ -108,20 +127,42 @@ export default function Newsletter() {
                 setStatus("loading");
                 setErrorMessage("");
 
+                // Bots that fill the hidden field skip the check; the server answers them as if it worked.
+                const website = String(
+                  new FormData(e.currentTarget).get("website") ?? ""
+                ).trim();
+                let turnstileToken = "";
+                if (!website) {
+                  try {
+                    if (!turnstileRef.current) throw new Error("Turnstile box missing");
+                    turnstileToken = await getTurnstileToken(turnstileRef.current);
+                  } catch {
+                    setErrorMessage(messages.verification);
+                    setStatus("error");
+                    return;
+                  }
+                }
+
                 try {
                   const res = await fetch(apiUrl, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ name: name.trim(), email: email.trim() }),
+                    body: JSON.stringify({
+                      name: name.trim(),
+                      email: email.trim(),
+                      website,
+                      turnstileToken,
+                    }),
                   });
 
                   const payload = (await res.json().catch(() => null)) as
-                    | { ok?: boolean; error?: string }
+                    | { ok?: boolean; code?: string; error?: string }
                     | null;
 
                   if (!res.ok || !payload?.ok) {
                     setErrorMessage(
-                      payload?.error?.trim() ||
+                      (payload?.code && messages[payload.code]) ||
+                        payload?.error?.trim() ||
                         "Something went wrong. Please try again."
                     );
                     setStatus("error");
@@ -158,6 +199,14 @@ export default function Newsletter() {
                 placeholder="Name and surname"
                 className="w-full px-5 py-3.5 bg-white/[0.05] border border-white/10 rounded-sm text-white placeholder:text-white/60 focus:outline-none focus:border-support/50 focus:ring-1 focus:ring-support/30 transition-all text-base disabled:opacity-50 disabled:cursor-not-allowed"
               />
+              {/* Honeypot: hidden from people and screen readers; bots that fill it are dropped. */}
+              <div
+                aria-hidden="true"
+                style={{ position: "absolute", left: "-10000px", top: "auto", width: 1, height: 1, overflow: "hidden" }}
+              >
+                <label htmlFor="newsletter-website">Website</label>
+                <input id="newsletter-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+              </div>
               <div className="flex flex-col sm:flex-row gap-3">
                 <input
                   type="email"
@@ -211,6 +260,13 @@ export default function Newsletter() {
                   <span>{errorMessage}</span>
                 </div>
               )}
+              {/* Cloudflare Turnstile: invisible unless Cloudflare asks the visitor to click. */}
+              <div
+                ref={turnstileRef}
+                data-sitekey={turnstileSiteKey}
+                data-theme="dark"
+                className="empty:hidden"
+              />
             </form>
           )}
         </div>

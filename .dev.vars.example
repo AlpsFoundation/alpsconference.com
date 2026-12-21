@@ -3,11 +3,17 @@
 # Infomaniak API token (Manager → API / OAuth; newsletter scope)
 INFOMANIAK_TOKEN=
 
-# Newsletter domain ID (positive integer from Infomaniak Manager → Newsletter)
-INFOMANIAK_NEWSLETTER_DOMAIN=
+# Newsletter domain ID and group IDs are plain vars in wrangler.jsonc (52601, group 271886,
+# the same as alps.foundation). Uncomment only to override them locally.
+# INFOMANIAK_NEWSLETTER_DOMAIN=52601
+# INFOMANIAK_NEWSLETTER_GROUPS=271886
 
-# Optional comma-separated group IDs and/or group names
-# INFOMANIAK_NEWSLETTER_GROUPS=1234,ALPS 2026
+# Cloudflare Turnstile secret for the newsletter form. Without it every signup is refused
+# (fails closed). Production: pnpm wrangler secret put TURNSTILE_SECRET_KEY
+# Cloudflare test secrets: 1x0000000000000000000000000000000AA always passes,
+# 2x0000000000000000000000000000000AA always fails. Pair them with a test site key in `.env`:
+# PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET_KEY=
 
 # Optional debug payloads on API errors
 # NEWSLETTER_DEBUG=1
