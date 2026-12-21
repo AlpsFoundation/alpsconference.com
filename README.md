@@ -82,8 +82,9 @@ Configure these in `.dev.vars`, or in `.env` when there is no `.dev.vars` (the C
 | Variable | Required | Description |
 | --- | --- | --- |
 | `INFOMANIAK_TOKEN` | Yes* | Infomaniak API token with newsletter access. |
-| `INFOMANIAK_NEWSLETTER_DOMAIN` | Yes* | Infomaniak newsletter domain ID. Must be a positive integer. |
-| `INFOMANIAK_NEWSLETTER_GROUPS` | No | Optional comma-separated group IDs and/or group names to assign new subscribers to. |
+| `INFOMANIAK_NEWSLETTER_DOMAIN` | No | Infomaniak newsletter domain ID. Set to `52601` (the ALPS newsletter) in `wrangler.jsonc`; override only for testing. |
+| `INFOMANIAK_NEWSLETTER_GROUPS` | No | Comma-separated group IDs and/or names new subscribers join. Set to `271886` in `wrangler.jsonc`, the group alps.foundation's form uses. |
+| `TURNSTILE_SECRET_KEY` | Yes* | Cloudflare Turnstile secret. Without it the route refuses every signup (fails closed). Locally use the test secret `1x0000000000000000000000000000000AA` with `PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA` in `.env`. |
 | `NEWSLETTER_DEBUG` | No | Set to `1` to include extra `debug` details in API error responses during local troubleshooting. |
 | `GOOGLE_APPS_PASSWORD` | Yes** | Google app password of `notifications@alps.foundation` (Google Account → Security → 2-Step Verification → App passwords). Spaces are ignored. |
 | `SMTP_USER` | No | Account the booking emails are sent as. Set to `notifications@alps.foundation` in `wrangler.jsonc`. |
@@ -114,11 +115,11 @@ Set the same secrets in Cloudflare for production/preview deployments, for examp
 
 ```bash
 wrangler secret put INFOMANIAK_TOKEN
-wrangler secret put INFOMANIAK_NEWSLETTER_DOMAIN
-wrangler secret put INFOMANIAK_NEWSLETTER_GROUPS
-wrangler secret put NEWSLETTER_DEBUG
+wrangler secret put TURNSTILE_SECRET_KEY
 wrangler secret put GOOGLE_APPS_PASSWORD
 ```
+
+The newsletter domain and group are plain vars in `wrangler.jsonc`, not secrets. The newsletter form is protected like alps.foundation's: an Origin check, a hidden honeypot field, a per-IP rate limit (`NEWSLETTER_RATE`, 3 a minute) and Cloudflare Turnstile verified server-side before Infomaniak is called (`src/lib/newsletterSignup.ts`). The public Turnstile site key lives in `src/lib/turnstile.ts`.
 
 To copy the app password from `.env` without printing it:
 

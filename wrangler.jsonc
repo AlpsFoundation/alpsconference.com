@@ -30,8 +30,22 @@
     // Booking emails go out over Gmail SMTP as this Workspace account. Its app
     // password is the GOOGLE_APPS_PASSWORD secret (`.env` locally).
     "SMTP_USER": "notifications@alps.foundation",
-    "BOOKING_FROM_NAME": "ALPS Conference"
+    "BOOKING_FROM_NAME": "ALPS Conference",
+    // Newsletter form (src/lib/newsletterSignup.ts): the ALPS newsletter in Infomaniak, the
+    // same domain and group as alps.foundation's footer form. Not secret; the API token is
+    // the INFOMANIAK_TOKEN secret and the Turnstile secret is TURNSTILE_SECRET_KEY.
+    "INFOMANIAK_NEWSLETTER_DOMAIN": "52601",
+    "INFOMANIAK_NEWSLETTER_GROUPS": "271886"
   },
+  "ratelimits": [
+    // Newsletter signup: at most 3 attempts a minute per IP address.
+    // (alps.foundation uses 2611 and 2612 on the same account.)
+    {
+      "name": "NEWSLETTER_RATE",
+      "namespace_id": "2613",
+      "simple": { "limit": 3, "period": 60 }
+    }
+  ],
   "observability": {
     "enabled": true
   }
