@@ -79,6 +79,12 @@ export default function Footer({ illustration }: { illustration?: FooterIllustra
             >
               &copy; 2026 ALPS Foundation
             </a>
+            <a
+              href={withBase("/privacy/")}
+              className="text-base text-white/90 font-medium hover:text-white transition-colors"
+            >
+              Privacy
+            </a>
           </div>
 
           {illustration && <FooterSynapse illustration={illustration} />}
