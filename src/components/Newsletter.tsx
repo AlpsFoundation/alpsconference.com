@@ -248,6 +248,16 @@ export default function Newsletter() {
                 </button>
               </div>
 
+              <p className="text-sm text-white/75 text-center lg:text-left">
+                You will get the ALPS newsletter; unsubscribe any time.{" "}
+                <a
+                  href={withBase("/privacy/")}
+                  className="whitespace-nowrap text-white underline underline-offset-4 decoration-white/45 hover:decoration-current"
+                >
+                  Privacy notice
+                </a>
+              </p>
+
               {status === "error" && errorMessage && (
                 <div
                   className="flex items-start gap-2 text-left text-sm text-red-300/95 bg-red-500/10 border border-red-400/25 rounded-sm px-4 py-3"
